@@ -1,3 +1,150 @@
+body {
+    margin: 0;
+    padding: clamp(0.75rem, 3vw, 2rem);
+    background: #f1f5f9;
+    color: #172235;
+    font-family: system-ui, sans-serif;
+}
+
+.exam-header,
+.dashboard {
+    max-width: 100rem;
+    margin-inline: auto;
+}
+
+.exam-header {
+    display: grid;
+    grid-template-columns: 2.5rem minmax(0, 1fr) 2.5rem;
+    align-items: start;
+    gap: 0.5rem;
+    margin-bottom: clamp(1rem, 3vw, 2rem);
+    text-align: center;
+}
+
+.exam-heading {
+    grid-column: 2;
+}
+
+.exam-heading h1 {
+    margin: 0;
+    font-size: clamp(1.25rem, 3.2vw, 2.5rem);
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+}
+
+#examiner {
+    margin: 0.5rem 0 0;
+    font-size: clamp(0.9rem, 1.6vw, 1.25rem);
+}
+
+#examiner:empty {
+    margin: 0;
+}
+
+#helpbutton {
+    width: 2.5rem;
+    aspect-ratio: 1;
+    border: 1px solid #cbd5e1;
+    border-radius: 50%;
+    background: white;
+    color: inherit;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.dashboard {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+        "countdown"
+        "instructions"
+        "clock"
+        "toilet";
+    gap: clamp(0.75rem, 2vw, 1.5rem);
+}
+
+.panel {
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    gap: 0.875rem;
+    padding: clamp(1rem, 2vw, 1.5rem);
+    border: 1px solid #cbd5e1;
+    border-radius: 0.875rem;
+    background: white;
+}
+
+.panel h2 {
+    margin: 0;
+    font-size: clamp(1.125rem, 1.8vw, 1.5rem);
+}
+
+.countdown-panel {
+    grid-area: countdown;
+}
+
+.instructions-panel {
+    grid-area: instructions;
+    justify-items: start;
+    font-size: clamp(1rem, 1.6vw, 1.375rem);
+    line-height: 1.4;
+}
+
+.instructions-panel ul {
+    margin: 0;
+    padding-inline-start: 1.3em;
+}
+
+.instructions-panel li + li {
+    margin-top: 0.375em;
+}
+
+.clock-panel {
+    grid-area: clock;
+}
+
+.toilet-panel {
+    grid-area: toilet;
+}
+
+@media (min-width: 40rem) {
+    .dashboard {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-areas:
+            "countdown instructions"
+            "clock toilet";
+    }
+}
+
+@media (min-width: 64rem) {
+    .dashboard {
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.6fr) minmax(0, 0.75fr);
+        grid-template-areas:
+            "instructions countdown clock"
+            "instructions countdown toilet";
+    }
+}
+
+@media (min-width: 64rem) and (max-height: 50rem) {
+    body,
+    .panel {
+        padding: 1rem;
+    }
+
+    .exam-header {
+        margin-bottom: 1rem;
+    }
+
+    .exam-heading h1 {
+        font-size: clamp(1.25rem, 2.4vw, 2rem);
+    }
+
+    .instructions-panel {
+        font-size: clamp(1rem, 1.4vw, 1.125rem);
+    }
+}
+
 /* The Modal (background) */
 
 .modal {
@@ -5,7 +152,7 @@
     /* Hidden by default */
     position: fixed;
     /* Stay in place */
-    z-index: 1;
+    z-index: 10;
     /* Sit on top */
     left: 0;
     top: 0;
@@ -31,6 +178,7 @@
     padding: 20px;
     border: 1px solid #888;
     width: 80%;
+    overflow-wrap: anywhere;
     /* Could be more or less, depending on screen size */
 }
 

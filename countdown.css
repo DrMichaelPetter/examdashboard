@@ -1,28 +1,46 @@
-body {
-    font-family: sans-serif;
-    display: grid;
-    height: 100vh;
-    place-items: center;
-  }
-  
+.timer-control {
+    display: block;
+    width: min(100%, 30rem);
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+    container-type: inline-size;
+}
+
+.timer-control[aria-disabled="true"] {
+    cursor: default;
+}
+
+@media (min-width: 64rem) {
+    .timer-control {
+        width: min(100%, 30rem, 55vh);
+    }
+}
+
   .base-timer {
+    display: block;
     position: relative;
-    width: 300px;
-    height: 300px;
   }
   
   .base-timer__svg {
+    display: block;
+    width: 100%;
     transform: scaleX(-1);
   }
   
   .base-timer__circle {
     fill: none;
     stroke: none;
+    color: color-mix(in hsl shorter hue, rgb(65, 184, 131) var(--time-remaining, 100%), red);
+    transition: color 1s linear;
   }
   
   .base-timer__path-elapsed {
     stroke-width: 7px;
-    stroke: grey;
+    stroke: currentColor;
+    stroke-opacity: 0.25;
   }
   
   .base-timer__path-remaining {
@@ -30,30 +48,18 @@ body {
     stroke-linecap: round;
     transform: rotate(90deg);
     transform-origin: center;
-    transition: 1s linear all;
+    transition: stroke-dasharray 1s linear;
     fill-rule: nonzero;
     stroke: currentColor;
   }
   
-  .base-timer__path-remaining.green {
-    color: rgb(65, 184, 131);
-  }
-  
-  .base-timer__path-remaining.orange {
-    color: orange;
-  }
-  
-  .base-timer__path-remaining.red {
-    color: red;
-  }
-  
   .base-timer__label {
     position: absolute;
-    width: 300px;
-    height: 300px;
-    top: 0;
+    inset: 0;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 48px;
+    font-size: 18cqi;
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
   }

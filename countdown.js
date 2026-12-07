@@ -1,38 +1,26 @@
 const FULL_DASH_ARRAY = 283;
-const WARNING_THRESHOLD = 10;
-const ALERT_THRESHOLD = 5;
 
-const COLOR_CODES = {
-    info: {
-        color: "green"
-    },
-    warning: {
-        color: "orange",
-        threshold: WARNING_THRESHOLD
-    },
-    alert: {
-        color: "red",
-        threshold: ALERT_THRESHOLD
-    }
-};
-
-var examtime = findGetParameter("time") || 90;
-
-const TIME_LIMIT = examtime * 60;
-let timePassed = 0;
+const DEFAULT_TIME_LIMIT = 90 * 60;
+const requestedMinutes = Number(new URLSearchParams(location.search).getAll("time").pop());
+const requestedSeconds = Math.round(requestedMinutes * 60);
+// Compare in minutes so values like 2.05 (123 seconds) survive floating-point conversion.
+const TIME_LIMIT = requestedSeconds > 0 &&
+    requestedMinutes === requestedSeconds / 60 &&
+    Number.isSafeInteger(Date.now() + requestedSeconds * 1000)
+    ? requestedSeconds
+    : DEFAULT_TIME_LIMIT;
 let timeLeft = TIME_LIMIT;
 let timerInterval = null;
-let remainingPathColor = COLOR_CODES.info.color;
 
 document.getElementById("app").innerHTML = `
-<div class="base-timer">
-  <svg class="base-timer__svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+<span class="base-timer">
+  <svg class="base-timer__svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <g class="base-timer__circle">
       <circle class="base-timer__path-elapsed" cx="50" cy="50" r="45"></circle>
       <path
         id="base-timer-path-remaining"
         stroke-dasharray="283"
-        class="base-timer__path-remaining ${remainingPathColor}"
+        class="base-timer__path-remaining"
         d="
           M 50, 50
           m -45, 0
@@ -45,7 +33,7 @@ document.getElementById("app").innerHTML = `
   <span id="base-timer-label" class="base-timer__label">&#127937;${formatTime(
     timeLeft
   )}</span>
-</div>
+</span>
 `;
 
 //startTimer();
@@ -55,20 +43,24 @@ function onTimesUp() {
 }
 
 function startTimer() {
+    const app = document.getElementById("app");
+    const deadline = Date.now() + TIME_LIMIT * 1000;
     timerInterval = setInterval(() => {
-        timePassed = timePassed += 1;
-        timeLeft = TIME_LIMIT - timePassed;
+        timeLeft = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
         document.getElementById("base-timer-label").innerHTML = formatTime(
             timeLeft
         );
-        setCircleDasharray();
-        setRemainingPathColor(timeLeft);
+        const remainingFraction = Math.min(1, timeLeft / TIME_LIMIT);
+        app.style.setProperty("--time-remaining", `${remainingFraction * 100}%`);
+        setCircleDasharray(remainingFraction);
 
         if (timeLeft === 0) {
             onTimesUp();
         }
     }, 1000);
-    document.getElementById("app").onclick = '';
+    app.onclick = null;
+    app.removeAttribute("aria-label");
+    app.setAttribute("aria-disabled", "true");
 }
 
 function formatTime(time) {
@@ -82,48 +74,10 @@ function formatTime(time) {
     return `${minutes}:${seconds}`;
 }
 
-function setRemainingPathColor(timeLeft) {
-    const { alert, warning, info } = COLOR_CODES;
-    if (timeLeft <= alert.threshold) {
-        document
-            .getElementById("base-timer-path-remaining")
-            .classList.remove(warning.color);
-        document
-            .getElementById("base-timer-path-remaining")
-            .classList.add(alert.color);
-    } else if (timeLeft <= warning.threshold) {
-        document
-            .getElementById("base-timer-path-remaining")
-            .classList.remove(info.color);
-        document
-            .getElementById("base-timer-path-remaining")
-            .classList.add(warning.color);
-    }
-}
-
-function calculateTimeFraction() {
-    const rawTimeFraction = timeLeft / TIME_LIMIT;
-    return rawTimeFraction - (1 / TIME_LIMIT) * (1 - rawTimeFraction);
-}
-
-function setCircleDasharray() {
-    const circleDasharray = `${(
-    calculateTimeFraction() * FULL_DASH_ARRAY
-  ).toFixed(0)} 283`;
+function setCircleDasharray(remainingFraction) {
+    const dashFraction = Math.max(0, remainingFraction - (1 - remainingFraction) / TIME_LIMIT);
+    const circleDasharray = `${Math.round(dashFraction * FULL_DASH_ARRAY)} ${FULL_DASH_ARRAY}`;
     document
         .getElementById("base-timer-path-remaining")
         .setAttribute("stroke-dasharray", circleDasharray);
-}
-
-function findGetParameter(parameterName) {
-    var result = null,
-        tmp = [];
-    location.search
-        .substr(1)
-        .split("&")
-        .forEach(function(item) {
-            tmp = item.split("=");
-            if (tmp[0] === parameterName) result = decodeURIComponent(tmp[1]);
-        });
-    return result;
 }

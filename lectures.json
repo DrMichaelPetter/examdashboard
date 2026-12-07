@@ -1,6 +1,6 @@
 {
     "IN2227": {
-        "title": "Compiler Construction",
+        "title": "Compiler Construction I",
         "examiner": "Prof. Dr. Helmut Seidl, Dr. Michael Petter, Sarah Tilscher"
     },
     "CIT3230000": {
@@ -19,5 +19,4 @@
         "title": "Functional Programming and Verification",
         "examiner": "Prof. Dr. Helmut Seidl, Julian Erhard, Michael Schwarz"
     }
-
 }

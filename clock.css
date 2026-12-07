@@ -1,18 +1,16 @@
-.clockcase {
-    background: rgba(200, 200, 200, .9);
-    padding: 1em 1em 1em 1em;
-    width: 20em;
-}
-
 .clock {
     border-radius: 50%;
-    /*    background: #fff url(./images/ios_clock.svg) no-repeat center;*/
     background: #fff url(./images/station_clock.svg) no-repeat center;
     background-size: 88%;
-    height: 20em;
-    padding-bottom: 0%;
     position: relative;
-    width: 20em;
+    width: min(100%, 12rem);
+    aspect-ratio: 1;
+}
+
+@media (min-width: 64rem) {
+    .clock {
+        width: min(100%, 12rem, 23vh);
+    }
 }
 
 .clock.simple:after {

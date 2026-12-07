@@ -1,29 +1,37 @@
-function findGetParameter(parameterName) {
-    var result = null,
-        tmp = [];
-    location.search
-        .substr(1)
-        .split("&")
-        .forEach(function(item) {
-            tmp = item.split("=");
-            if (tmp[0] === parameterName) result = decodeURIComponent(tmp[1]);
-        });
-    return result;
+const requestedLectureID = new URLSearchParams(location.search).getAll("id").pop()?.trim() || "IN2227";
+const subject = document.getElementById("subject");
+const examiner = document.getElementById("examiner");
+
+subject.textContent = `Exam: ${requestedLectureID}`;
+
+async function loadExamDetails() {
+    try {
+        const response = await fetch("./lectures.json");
+        if (!response.ok) {
+            throw new Error(`Could not load lectures.json (HTTP ${response.status})`);
+        }
+
+        const lectures = await response.json();
+        const ids = Object.keys(lectures);
+        const lectureID = ids.find(id => id === requestedLectureID) ??
+            ids.find(id => id.toLowerCase() === requestedLectureID.toLowerCase());
+        const lecture = lectures[lectureID];
+        if (!lecture?.title) {
+            examiner.textContent = "No exam details found for this module code.";
+            return;
+        }
+
+        subject.textContent = `Exam: ${lecture.title} (${lectureID})`;
+        examiner.textContent = lecture.examiner ? `Examiner: ${lecture.examiner}` : "";
+    } catch (error) {
+        examiner.textContent = location.protocol === "file:"
+            ? "Open this dashboard through a web server to load the exam title."
+            : "Exam details could not be loaded.";
+        console.error(error);
+    }
 }
 
-var lectureID = findGetParameter("id") || "IN2227";
-//console.log(lectureID)
-var requestURL = "./lectures.json"
-var request = new XMLHttpRequest();
-request.open('GET', requestURL);
-request.responseType = 'json'
-request.send()
-request.onload = function() {
-    var lecturedata = request.response
-
-    document.getElementById("examiner").innerHTML = "Examiner: " + lecturedata[lectureID].examiner
-    document.getElementById("subject").innerHTML = "Exam: " + lecturedata[lectureID].title + " (" + lectureID + ")"
-}
+loadExamDetails();
 
 // Get the modal
 var modal = document.getElementById("helpmodal");

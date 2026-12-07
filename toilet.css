@@ -1,47 +1,38 @@
-/*.toilet-marker {
-    padding-left: 5em;
-    background: url("./images/toilet.svg") no-repeat center;
-    font-size: 200px;
+.toilet-control {
+    display: grid;
+    justify-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    border: 0;
+    border-radius: 0.5rem;
+    background: #e8f4ec;
+    color: #155734;
+    font: inherit;
+    font-size: 1.125rem;
+    font-weight: 700;
+    cursor: pointer;
 }
 
-.toilet-marker::after {
-    content: "X";
-    color: green;
-    opacity: 0;
+.toilet-control[aria-pressed="true"] {
+    background: #fae7e7;
+    color: #9c2525;
 }
-
-#toggle:checked~.toilet-marker::after {
-    content: "X";
-    color: red;
-    opacity: 1;
-}*/
 
 .toilet-marker {
-    background: url("./images/toilet.svg") no-repeat center;
-    height: 20em;
-    width: 20em;
+    display: block;
+    width: 4.5rem;
+    aspect-ratio: 1;
+    background: url("./images/toilet.svg") center / contain no-repeat;
 }
 
-.crossed {
-    position: relative;
-    width: 20em;
-    height: 20em;
-}
-
-.crossed svg {
+.toilet-cross {
+    display: none;
     width: 100%;
     height: 100%;
-    position: absolute;
-    top: 0;
-    left: 0;
-    opacity: 0;
+    stroke: currentColor;
+    stroke-width: 8;
 }
 
-.crossed svg line {
-    stroke: rgb(255, 0, 0);
-    stroke-width: 15;
-}
-
-.info {
-    font-size: 22px;
+.toilet-control[aria-pressed="true"] .toilet-cross {
+    display: block;
 }

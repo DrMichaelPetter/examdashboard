@@ -1,12 +1,14 @@
 <!DOCTYPE html>
-
+<html lang="en">
 <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Exam Dashboard</title>
     <link rel="stylesheet" href="countdown.css">
     <link rel="stylesheet" href="clock.css">
     <link rel="stylesheet" href="toilet.css">
     <link rel="stylesheet" href="ingeneral.css">
 </head>
-<html>
 
 <body>
 
@@ -28,12 +30,12 @@
             <p> You can initialize the exam dashboard with some custom features; you need to give a few parameters to the URL, however:
                 <ul>
                     <li><b>?id=IN2227</b> sets the IN???? Module number for the course</li>
-                    <li><b>?time=90</b> sets the remaining time for this exam</li>
+                    <li><b>?time=90</b> sets the exam duration in minutes. The duration must be positive and correspond to a whole number of seconds. Missing or invalid values default to 90 minutes.</li>
                 </ul>
                 For example: <b><a href="http://www2.in.tum.de/~petter/examdashboard?id=in0003&time=180">http://www2.in.tum.de/~petter/examdashboard?id=in0003&time=180</a></b>
             </p>
             <p>
-                Warning: Do not change tabs on the browser, this pauses the countdown.
+                The countdown keeps running when you switch tabs. The display catches up when the browser updates it.
             </p>
             <p>
                 Warning: This is a beta version, use at your own risk
@@ -42,74 +44,63 @@
 
     </div>
 
-    <div style="width:100%">
-
-        <div style="width:100%;text-align:center" class="info">
-            <div style="width:100%;height:100px;float:right">
-                <button id="helpbutton">?</button>
-            </div>
-            <h1>
-                <div id="subject" />
-            </h1>
-            <h2>
-                <div id="examiner" />
-            </h2>
-            <h2>
-                <div id="date" />
-            </h2>
+    <header class="exam-header">
+        <div class="exam-heading">
+            <h1 id="subject">Exam Dashboard</h1>
+            <p id="examiner"></p>
         </div>
-        <div style="width:35%;text-align:center;float:left" class="info">
-            <div style="width:70%;padding-left: 5em;text-align:left">
-                <h3>Important</h3>
-                <ul>
-                    <li>Turn off all electronic devices and put them in your bag</li>
-                    <li>Prepare your Passport/student ID</li>
-                    <li>Do not use red pens</li>
-                    <li>Do not use light color pens</li>
-                    <li>Do not use thin line width pens</li>
-                    <li>Do not use pencils</li>
-                    <li>Do not mess with QR codes or rip out pages</li>
-                    <li>You can hand in early during the first 75mins</li>
-                    <li>Only one person at the WC at all times</li>
-                </ul>
-            </div>
-        </div>
+        <button id="helpbutton" type="button" aria-label="Help">?</button>
+    </header>
 
-        <div style="width:20%;float:right;">
-            <article class="clockcase">
-                <div class="clock">
-                    <div class="hours-container">
-                        <div class="hours"></div>
-                    </div>
-                    <div class="minutes-container">
-                        <div class="minutes"></div>
-                    </div>
-                    <div class="seconds-container">
-                        <div class="seconds"></div>
-                    </div>
+    <main class="dashboard">
+        <section class="panel countdown-panel">
+            <h2>Time remaining</h2>
+            <button id="app" class="timer-control" type="button" onclick="startTimer()" aria-label="Start countdown"></button>
+        </section>
+
+        <section class="panel instructions-panel">
+            <h2>Important instructions</h2>
+            <ul>
+                <li>Turn off all electronic devices and put them in your bag</li>
+                <li>Prepare your Passport/student ID</li>
+                <li>Do not use red pens</li>
+                <li>Do not use light color pens</li>
+                <li>Do not use thin line width pens</li>
+                <li>Do not use pencils</li>
+                <li>Do not mess with QR codes or rip out pages</li>
+                <li>You can hand in early during the first 75mins</li>
+                <li>Only one person at the WC at all times</li>
+            </ul>
+        </section>
+
+        <section class="panel clock-panel">
+            <h2>Wall clock</h2>
+            <div class="clock">
+                <div class="hours-container">
+                    <div class="hours"></div>
                 </div>
-            </article>
-        </div>
+                <div class="minutes-container">
+                    <div class="minutes"></div>
+                </div>
+                <div class="seconds-container">
+                    <div class="seconds"></div>
+                </div>
+            </div>
+        </section>
 
-        <div style="width:20%;float:right;text-align:center">
-            <article>
-                <div id="app" onclick="startTimer()"></div>
-            </article>
-        </div>
-
-        <div style="width:25%;float:right;text-align:center">
-            <article>
-                <div class="crossed">
-                    <div class="toilet-marker"></div>
-                    <svg id="cross" onclick="one()">
+        <section class="panel toilet-panel">
+            <h2>WC status</h2>
+            <button id="toilet-control" class="toilet-control" type="button" aria-label="Restrict WC access" aria-pressed="false">
+                <span class="toilet-marker" aria-hidden="true">
+                    <svg class="toilet-cross" viewBox="0 0 100 100">
                         <line x1="0" y1="100%" x2="100%" y2="0" />
                         <line x1="0" y1="0" x2="100%" y2="100%" />
                     </svg>
-                </div>
-            </article>
-        </div>
-
-    </div>
+                </span>
+                <span id="toilet-status">Available</span>
+            </button>
+        </section>
+    </main>
     <script src="countdown.js"></script>
     <script src="ingeneral.js"></script>
     <script src="clock.js"></script>
